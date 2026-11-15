@@ -1,0 +1,14 @@
+[
+  "Acceleration",
+  "AngularVelocity",
+  "acc_magnitude",
+  "gyro_magnitude",
+  "acc_gyro_ratio",
+  "combined_mag",
+  "acc_rolling_mean",
+  "acc_rolling_std",
+  "gyro_rolling_mean",
+  "gyro_rolling_std",
+  "acc_diff",
+  "gyro_diff"
+]

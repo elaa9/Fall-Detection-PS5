@@ -1,0 +1,98 @@
+{
+  "sensor_model": {
+    "label": "Sensor-based Fall Detection",
+    "accuracy": 0.8777,
+    "precision": 0.7188,
+    "recall": 0.6013,
+    "f1_score": 0.6548,
+    "roc_auc": 0.8886,
+    "cv_f1_mean": 0.8691,
+    "cv_f1_std": 0.007,
+    "confusion_matrix": [
+      [
+        604,
+        36
+      ],
+      [
+        61,
+        92
+      ]
+    ],
+    "classification_report": {
+      "0": {
+        "precision": 0.9082706766917293,
+        "recall": 0.94375,
+        "f1-score": 0.9256704980842911,
+        "support": 640.0
+      },
+      "1": {
+        "precision": 0.71875,
+        "recall": 0.6013071895424836,
+        "f1-score": 0.6548042704626335,
+        "support": 153.0
+      },
+      "accuracy": 0.8776796973518285,
+      "macro avg": {
+        "precision": 0.8135103383458646,
+        "recall": 0.7725285947712418,
+        "f1-score": 0.7902373842734622,
+        "support": 793.0
+      },
+      "weighted avg": {
+        "precision": 0.8717048966995042,
+        "recall": 0.8776796973518285,
+        "f1-score": 0.8734100531585489,
+        "support": 793.0
+      }
+    }
+  },
+  "vision_model": {
+    "label": "Vision-based (URFall)",
+    "accuracy": 0.9381,
+    "precision": 0.9161,
+    "recall": 0.8381,
+    "f1_score": 0.8753,
+    "confusion_matrix": [
+      [
+        1664,
+        46
+      ],
+      [
+        97,
+        502
+      ]
+    ]
+  },
+  "model_comparison": {
+    "Random Forest": {
+      "accuracy": 0.8739,
+      "f1": 0.6403,
+      "recall": 0.5817
+    },
+    "Gradient Boosting": {
+      "accuracy": 0.8752,
+      "f1": 0.5892,
+      "recall": 0.4641
+    },
+    "Logistic Regression": {
+      "accuracy": 0.6948,
+      "f1": 0.3731,
+      "recall": 0.4706
+    },
+    "SVM (RBF)": {
+      "accuracy": 0.8298,
+      "f1": 0.6341,
+      "recall": 0.7647
+    }
+  },
+  "training_info": {
+    "total_samples": 3963,
+    "train_samples": 3170,
+    "test_samples": 793,
+    "features": 12,
+    "class_distribution": {
+      "0": 3199,
+      "1": 764
+    }
+  }
+}

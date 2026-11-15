@@ -1,0 +1,14 @@
+{
+  "gyro_rolling_std": 0.173968,
+  "acc_rolling_std": 0.121882,
+  "gyro_rolling_mean": 0.112379,
+  "AngularVelocity": 0.089358,
+  "gyro_magnitude": 0.088016,
+  "acc_rolling_mean": 0.072765,
+  "gyro_diff": 0.061104,
+  "acc_gyro_ratio": 0.058591,
+  "combined_mag": 0.056798,
+  "acc_magnitude": 0.056324,
+  "acc_diff": 0.054577,
+  "Acceleration": 0.054239
+}

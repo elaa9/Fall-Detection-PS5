@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "timestamp": "2026-11-15T21:48:19",
+    "time_in_video": 3.67,
+    "track_id": 1,
+    "source": "Caméra 1",
+    "ratio": 0.738,
+    "angle": null,
+    "snapshot": "C:\\Users\\THINKPAD\\elaa\\Desktop\\5GL\\PS5\\video_fall_detection\\snapshots\\20261115_214819_id1.jpg",
+    "acknowledged": false
+  },
+  {
+    "id": 3,
+    "timestamp": "2026-11-15T21:48:21",
+    "time_in_video": 4.5,
+    "track_id": 21,
+    "source": "Caméra 1",
+    "ratio": 1.566,
+    "angle": null,
+    "snapshot": "C:\\Users\\THINKPAD\\elaa\\Desktop\\5GL\\PS5\\video_fall_detection\\snapshots\\20261115_214821_id21.jpg",
+    "acknowledged": false
+  },
+  {
+    "id": 3,
+    "timestamp": "2026-11-15T21:51:51",
+    "time_in_video": 5.0,
+    "track_id": 21,
+    "source": "Chambre 1",
+    "ratio": 1.673,
+    "angle": null,
+    "snapshot": "C:\\Users\\THINKPAD\\elaa\\Desktop\\5GL\\PS5\\video_fall_detection\\snapshots\\20261115_215151_id21.jpg",
+    "acknowledged": false
+  }
+]
