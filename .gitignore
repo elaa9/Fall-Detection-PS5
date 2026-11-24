@@ -1,0 +1,57 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C libraries & binaries
+*.so
+*.dylib
+*.dll
+
+# Virtual Environments
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Environment and Secrets
+.env
+.streamlit/secrets.toml
+
+# Databases and Local Generated Logs
+data/*.db
+data/*.db-journal
+data/*.log
+!data/.gitkeep
+
+# Snapshots & Video Evidence
+evidence/*.jpg
+evidence/*.png
+evidence/*.mp4
+!evidence/.gitkeep
+
+# Uploaded test videos and temporary files
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.tmp
+
+# YOLO Model weights (automatically downloaded by Ultralytics)
+*.pt
+
+# IDE / Editor artifacts
+.vscode/
+.idea/
+.agents/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
