@@ -1,12 +1,7 @@
+# FallCare Dual Light/Dark Healthcare SaaS Theme
+# Enables native Light / Dark / System theme switcher in Settings for both apps
+
 [theme]
-base = "light"
-primaryColor = "#2563EB"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F8FAFC"
-codeBackgroundColor = "#F1F5F9"
-textColor = "#0F172A"
-linkColor = "#2563EB"
-borderColor = "#E2E8F0"
 showWidgetBorder = true
 showSidebarBorder = true
 baseRadius = "6px"
@@ -14,32 +9,74 @@ buttonRadius = "6px"
 font = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
 codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
 codeFontSize = "0.85rem"
-codeTextColor = "#0F172A"
 baseFontSize = 14
 baseFontWeight = 400
 headingFontSizes = ["28px", "22px", "18px", "15px", "14px", "12px"]
 headingFontWeights = [600, 600, 600, 600, 600, 600]
 linkUnderline = false
-chartCategoricalColors = ["#2563EB", "#DC2626", "#D97706", "#16A34A", "#64748B", "#7C3AED"]
+paddingTop = "1.25rem"
+paddingBottom = "2rem"
+
+[theme.light]
+primaryColor = "#2563EB"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F8FAFC"
+codeBackgroundColor = "#F1F5F9"
+textColor = "#0F172A"
+linkColor = "#2563EB"
+borderColor = "#E2E8F0"
+codeTextColor = "#0F172A"
 blueColor = "#2563EB"
 redColor = "#DC2626"
 orangeColor = "#D97706"
 greenColor = "#16A34A"
 yellowColor = "#CA8A04"
 grayColor = "#64748B"
+chartCategoricalColors = ["#2563EB", "#DC2626", "#D97706", "#16A34A", "#64748B", "#7C3AED"]
 dataframeBorderColor = "#E2E8F0"
 dataframeHeaderBackgroundColor = "#F8FAFC"
-paddingTop = "1.25rem"
-paddingBottom = "2rem"
 
-[theme.sidebar]
+[theme.dark]
+primaryColor = "#3B82F6"
+backgroundColor = "#0F172A"
+secondaryBackgroundColor = "#1E293B"
+codeBackgroundColor = "#1E293B"
+textColor = "#F8FAFC"
+linkColor = "#60A5FA"
+borderColor = "#334155"
+codeTextColor = "#E2E8F0"
+blueColor = "#60A5FA"
+redColor = "#F87171"
+orangeColor = "#FB923C"
+greenColor = "#4ADE80"
+yellowColor = "#FACC15"
+grayColor = "#94A3B8"
+chartCategoricalColors = ["#3B82F6", "#F87171", "#FB923C", "#4ADE80", "#94A3B8", "#A78BFA"]
+dataframeBorderColor = "#334155"
+dataframeHeaderBackgroundColor = "#1E293B"
+dataframeHeaderTextColor = "#F8FAFC"
+
+[theme.light.sidebar]
 backgroundColor = "#F8FAFC"
 secondaryBackgroundColor = "#F1F5F9"
+codeBackgroundColor = "#E2E8F0"
 textColor = "#0F172A"
 borderColor = "#E2E8F0"
 primaryColor = "#2563EB"
+linkColor = "#2563EB"
 dataframeHeaderBackgroundColor = "#F1F5F9"
 dataframeBorderColor = "#E2E8F0"
+
+[theme.dark.sidebar]
+backgroundColor = "#0B1120"
+secondaryBackgroundColor = "#1E293B"
+codeBackgroundColor = "#1E293B"
+textColor = "#F8FAFC"
+borderColor = "#1E293B"
+primaryColor = "#3B82F6"
+linkColor = "#60A5FA"
+dataframeHeaderBackgroundColor = "#1E293B"
+dataframeBorderColor = "#334155"
 
 [server]
 headless = true
