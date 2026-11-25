@@ -11,7 +11,7 @@ import streamlit as st
 
 from backend.database import (
     EVIDENCE_DIR, get_all_residents, get_incident_counts,
-    init_db, save_incident, update_incident_reasoning,
+    init_db, save_incident, update_incident_reasoning, write_live_state,
 )
 from backend.notifications import notification_service
 from core.config import OllamaConfig, TemporalConfig, UIColors, VisionConfig
@@ -244,7 +244,26 @@ if video_source is not None and start_monitoring:
             progress_bar.progress(min(frame_idx / total_frames, 1.0))
         log_slot.markdown("\n\n".join(reversed(event_strings[-5:])) or "_Aucune alerte._")
 
+        if frame_idx % 5 == 0 or any_fall:
+            write_live_state(
+                camera_id=camera_id.split(" ")[0],
+                room=selected_room,
+                resident_name=resident_name,
+                person_count=stats.get("person_count", 0),
+                any_fall=bool(any_fall),
+                status="STREAMING",
+                frame_bgr=annotated_frame,
+            )
+
     cap.release()
+    write_live_state(
+        camera_id=camera_id.split(" ")[0],
+        room=selected_room,
+        resident_name=resident_name,
+        person_count=0,
+        any_fall=False,
+        status="STOPPED",
+    )
     if isinstance(video_source, str) and os.path.exists(video_source) and uploaded_file:
         try:
             os.remove(video_source)
