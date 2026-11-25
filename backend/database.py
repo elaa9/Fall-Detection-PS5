@@ -125,7 +125,7 @@ def init_db():
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         """, [
             ("Mme. Jeanne Dupont", 84, "Chambre 102", "Fils: Marc Dupont", "06 12 34 56 78",
-             "Mobilité réduite, antécédent AVC léger, arthrose sévère.", "Dr. Nadia Mansouri", "ACTIVE"),
+             "Mobilité réduite, antécédent AVC léger, arthrose sévère.", "Elaa Hmida", "ACTIVE"),
             ("M. Robert Martin", 79, "Chambre 104", "Fille: Sophie Martin", "06 98 76 54 32",
              "Trouble de l'équilibre, port d'une canne recommandé.", "Inf. Karim Haddad", "ACTIVE"),
             ("Mme. Fatma Ben Salem", 82, "Chambre 106", "Neveu: Karim Ben Salem", "06 55 44 33 22",

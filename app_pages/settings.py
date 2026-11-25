@@ -15,7 +15,7 @@ with col1:
     with st.container(border=True):
         st.subheader("Administrator Profile", anchor=False)
         with st.form("admin_profile_form"):
-            name = st.text_input("Full Name", value=st.session_state.get("admin_name", "Dr. Nadia Mansouri"))
+            name = st.text_input("Full Name", value=st.session_state.get("admin_name", "Elaa Hmida"))
             role = st.text_input("Role", value=st.session_state.get("admin_role", "Facility Administrator"))
             email = st.text_input("Work Email", value=st.session_state.get("admin_email", "hmidaelaa9@gmail.com"))
             if st.form_submit_button("Save Profile", icon=":material/save:", type="primary", width="stretch"):
