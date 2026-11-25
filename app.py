@@ -78,17 +78,18 @@ with st.sidebar:
     yolo_name = st.selectbox("YOLO", ["yolo11n.pt", "yolo11s.pt", "yolov8n.pt"], index=0)
     conf_thr = st.slider("Confiance YOLO", 0.05, 0.50, 0.15, 0.05)
 
+    st.divider()
     pose_estimator = get_pose_estimator()
     use_pose = st.checkbox("MediaPipe Pose", value=pose_estimator.is_available,
                            disabled=not pose_estimator.is_available)
-    stride = st.slider("Traiter 1 frame / N", 1, 5, 1)
+    stride = st.slider("Frame / N", 1, 5, 1)
     crop_mode = st.segmented_control(
-        "Format vidéo",
+        "Format",
         ["Auto", "Moitié droite (URFD)", "Plein écran"],
         default="Auto",
     )
 
-    st.subheader("Seuils Cinématiques")
+    st.subheader("Seuils")
     posture_only = st.checkbox("Alerte au sol prolongée", value=True)
     lying_long_s = st.slider("Durée au sol (s)", 0.5, 5.0, 1.5, 0.25)
     aspect_thr = st.slider("Ratio L/H", 0.8, 2.0, 1.10, 0.05)
@@ -96,36 +97,16 @@ with st.sidebar:
     drop_thr = st.slider("Vitesse chute", 0.1, 0.8, 0.20, 0.05)
     confirm_s = st.slider("Confirmation (s)", 0.3, 3.0, 0.80, 0.10)
 
-    st.divider()
-    st.subheader("🧠 Qwen 3.5 (Ollama)")
-    ollama_service = get_ollama_service()
-    is_connected, available_models, selected_qwen = ollama_service.check_connection()
-    enable_ollama = st.checkbox("Activer Qwen 3.5", value=True)
-    if is_connected:
-        st.success("🟢 Ollama connecté")
-        model_choice = st.selectbox(
-            "Modèle",
-            available_models if available_models else ["qwen2.5:latest"],
-            index=0 if not selected_qwen or selected_qwen not in available_models
-            else available_models.index(selected_qwen),
-        )
-    else:
-        st.warning("🟠 Mode cinématique local")
-        if st.button("🔄 Reconnecter"):
-            st.rerun()
-
 
 # ---------- Main ----------
-st.title("📹 Surveillance en Direct")
+st.title("📹 Surveillance Caméra")
 
-m1, m2, m3, m4 = st.columns(4)
+m1, m2, m3 = st.columns(3)
 with m1:
     st.metric("YOLO", yolo_name.replace(".pt", "").upper())
 with m2:
     st.metric("Pose", "33 pts" if use_pose else "Off")
 with m3:
-    st.metric("LLM", "Qwen 3.5" if is_connected else "Local")
-with m4:
     counts = get_incident_counts()
     st.metric("Alertes", counts["pending"], f"{counts['total']} total")
 
@@ -168,7 +149,7 @@ if video_source is not None and start_monitoring:
     )
     track_manager = TrackManager(config=temp_cfg)
     analyst = get_async_analyst()
-    analyst.service.cfg.enabled = enable_ollama
+    analyst.service.cfg.enabled = False
 
     pipeline = VideoProcessingPipeline(
         detector=detector, pose_estimator=pose_estimator,
@@ -196,8 +177,6 @@ if video_source is not None and start_monitoring:
         stat_slot = st.empty()
         st.subheader("📜 Alertes")
         log_slot = st.empty()
-        st.subheader("🧠 Analyse Qwen 3.5")
-        llm_slot = st.empty()
 
     frame_idx = 0
     event_strings = []
@@ -265,22 +244,6 @@ if video_source is not None and start_monitoring:
             progress_bar.progress(min(frame_idx / total_frames, 1.0))
         log_slot.markdown("\n\n".join(reversed(event_strings[-5:])) or "_Aucune alerte._")
 
-        incidents = analyst.get_all_incidents()
-        if incidents:
-            llm_cards = []
-            for ev, analysis in incidents[:2]:
-                if analysis:
-                    risk_color = {"critical": "red", "high": "orange", "medium": "blue", "low": "green"}.get(
-                        analysis.risk_level.lower(), "gray")
-                    llm_cards.append(
-                        f"**`{ev.event_id}`** — :{risk_color}[**{analysis.risk_level.upper()}**]  \n"
-                        f"_{analysis.reasoning}_  \n"
-                        f"🛡️ **{analysis.recommended_action}**"
-                    )
-                else:
-                    llm_cards.append(f"⏳ _Analyse `{ev.event_id}` en cours..._")
-            llm_slot.markdown("\n\n---\n\n".join(llm_cards))
-
     cap.release()
     if isinstance(video_source, str) and os.path.exists(video_source) and uploaded_file:
         try:
@@ -318,27 +281,13 @@ if video_source is not None and start_monitoring:
                     snapshot_path=snapshot_path,
                 )
 
-    time.sleep(0.5)
     final_incidents = analyst.get_all_incidents()
-    if final_incidents:
-        llm_cards = []
-        for ev, analysis in final_incidents[:3]:
-            if analysis:
-                risk_color = {"critical": "red", "high": "orange", "medium": "blue", "low": "green"}.get(
-                    analysis.risk_level.lower(), "gray")
-                llm_cards.append(
-                    f"**`{ev.event_id}`** — :{risk_color}[**{analysis.risk_level.upper()}**]  \n"
-                    f"_{analysis.reasoning}_  \n"
-                    f"🛡️ **{analysis.recommended_action}**"
-                )
-        if llm_cards:
-            llm_slot.markdown("\n\n---\n\n".join(llm_cards))
 
     if event_strings:
-        stat_slot.error(f"🚨 {len(event_strings)} chute(s) enregistrée(s)")
-        st.success(f"✅ Surveillance terminée — {len(event_strings)} incident(s) en base de données.")
+        stat_slot.error(f"🚨 {len(event_strings)} chute(s)")
+        st.success(f"✅ Terminé — {len(event_strings)} chute(s) enregistrée(s).")
     else:
-        st.info("Surveillance terminée — Aucune chute détectée.")
+        st.info("Terminé — Aucune chute.")
 
     st.divider()
     st.subheader("📑 Exporter")
