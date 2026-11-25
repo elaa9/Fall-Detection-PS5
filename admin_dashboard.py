@@ -18,7 +18,7 @@ init_db()
 
 # ---------- Session State Initialization ----------
 if "admin_name" not in st.session_state:
-    st.session_state["admin_name"] = "Dr. Nadia Mansouri"
+    st.session_state["admin_name"] = "Elaa Hmida"
 if "admin_role" not in st.session_state:
     st.session_state["admin_role"] = "Facility Administrator"
 if "admin_email" not in st.session_state:
