@@ -561,14 +561,22 @@ elif admin_page == "⚙️ Configuration & Alertes Email":
 
         if st.button("📨 Déclencher un Email de Test d'Urgence", type="secondary"):
             with st.spinner("Envoi de l'alerte de test..."):
+                sample_snap = None
+                if os.path.exists(EVIDENCE_DIR):
+                    for f in os.listdir(EVIDENCE_DIR):
+                        if f.lower().endswith((".jpg", ".png")):
+                            sample_snap = os.path.join(EVIDENCE_DIR, f)
+                            break
+
                 ok = notification_service.notify_fall_incident(
                     event_id="TEST-FALL-001",
                     room="Chambre 102",
                     resident_name="Mme. Jeanne Dupont",
                     fall_score=0.96,
                     risk_level="CRITICAL",
-                    qwen_reasoning="Ceci est un test de la passerelle d'alerte automatique soignant.",
-                    recommended_action="Aucune action requise (Test système).",
+                    qwen_reasoning="Ceci est un test de validation du gabarit d'email d'alerte soignant.",
+                    recommended_action="Vérification physique requise immédiatement en Chambre 102.",
+                    snapshot_path=sample_snap,
                 )
                 if ok and notification_service.smtp_password:
                     st.success(f"✅ Email d'alerte envoyé avec succès à {notification_service.recipient_email} !")
