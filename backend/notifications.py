@@ -172,8 +172,9 @@ class NotificationService:
         """Sends an HTML email alert to the configured caregiver."""
         try:
             msg = MIMEMultipart("alternative")
-            msg["Subject"] = f"🚨 URGENCE EHPAD : Chute Détectée — {room} ({resident_name or 'Résident'})"
-            msg["From"] = self.smtp_user
+            app_name = os.getenv("APP_NAME", "FallCare")
+            msg["Subject"] = f"🚨 URGENCE [{app_name}] : Chute Détectée — {room} ({resident_name or 'Résident'})"
+            msg["From"] = f"{app_name} <{self.smtp_user}>"
             msg["To"] = self.recipient_email
 
             risk_color = "#e53e3e" if risk_level.upper() in ("CRITICAL", "HIGH") else "#dd6b20"
@@ -229,9 +230,10 @@ class NotificationService:
             """
             msg.attach(MIMEText(html_content, "html"))
 
+            clean_password = self.smtp_password.replace(" ", "").strip()
             with smtplib.SMTP(self.smtp_host, self.smtp_port, timeout=8) as server:
                 server.starttls()
-                server.login(self.smtp_user, self.smtp_password)
+                server.login(self.smtp_user, clean_password)
                 server.sendmail(self.smtp_user, self.recipient_email, msg.as_string())
             logger.info("Email notification sent for event %s to %s", event_id, self.recipient_email)
             return True
