@@ -155,20 +155,14 @@ if admin_page == "🚨 Incidents":
                 with h3:
                     st.markdown(f"**Résident :** {inc['resident_name'] or 'Non assigné'}")
 
-                b1, b2, b3 = st.columns(3)
+                b1, b2 = st.columns([5, 7])
                 with b1:
-                    st.markdown("##### 📐 Cinématique")
-                    st.markdown(f"- Conf. YOLO : `{inc['person_detection_conf']:.2f}`")
-                    st.markdown(f"- Transition : `{inc['posture_transition']}`")
-                    st.markdown(f"- Au sol : `{inc['ground_position_duration']:.1f}s`")
+                    st.markdown(f"- **Conf. YOLO :** `{inc['person_detection_conf']:.2f}`")
+                    st.markdown(f"- **Transition :** `{inc['posture_transition']}`")
+                    st.markdown(f"- **Au sol :** `{inc['ground_position_duration']:.1f}s`")
                     if inc.get("torso_angle") is not None:
-                        st.markdown(f"- Angle tronc : `{inc['torso_angle']:.1f}°`")
+                        st.markdown(f"- **Angle tronc :** `{inc['torso_angle']:.1f}°`")
                 with b2:
-                    st.markdown("##### 🧠 Qwen 3.5")
-                    st.info(f"_{inc['qwen_reasoning'] or 'Détection cinématique.'}_")
-                    st.warning(f"**{inc['recommended_action'] or 'Vérification requise.'}**")
-                with b3:
-                    st.markdown("##### 📸 Capture")
                     snap = inc.get("snapshot_path")
                     if snap and os.path.exists(snap):
                         st.image(snap, width="stretch")

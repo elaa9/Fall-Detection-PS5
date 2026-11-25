@@ -233,12 +233,6 @@ class NotificationService:
 
             {image_html}
 
-            <!-- AI reasoning -->
-            <div style="background:#f8fafc;border-left:4px solid #3b82f6;padding:14px 16px;border-radius:0 8px 8px 0;margin-bottom:16px;">
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#1d4ed8;margin-bottom:6px;">🧠 Diagnostic IA</div>
-              <div style="font-size:13px;color:#334155;line-height:1.5;font-style:italic;">"{qwen_reasoning}"</div>
-            </div>
-
             <!-- Action -->
             <div style="background:#fffbeb;border-left:4px solid #f59e0b;padding:14px 16px;border-radius:0 8px 8px 0;margin-bottom:22px;">
               <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#b45309;margin-bottom:6px;">🛡️ Action Requise</div>
