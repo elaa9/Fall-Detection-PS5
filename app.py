@@ -309,6 +309,7 @@ if video_source is not None and start_monitoring:
                     risk_level="HIGH" if ev.fall_score >= 0.75 else "MEDIUM",
                     qwen_reasoning="Déplacement vertical rapide et posture horizontale prolongée au sol.",
                     recommended_action="Inspecter immédiatement l'état du résident.",
+                    snapshot_path=snapshot_path,
                 )
 
                 tid_label = f"ID {ev.track_id}" if ev.track_id != -1 else "Personne non suivie"
@@ -391,6 +392,7 @@ if video_source is not None and start_monitoring:
                     risk_level="HIGH",
                     qwen_reasoning="Chute confirmée au sol en fin de séquence.",
                     recommended_action="Intervention soignante requise.",
+                    snapshot_path=snapshot_path,
                 )
 
     # Refresh final cards
