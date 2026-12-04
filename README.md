@@ -61,6 +61,18 @@ PS5/
 ├── run_tests.py                # Script d'exécution de la suite de tests automatisés
 ├── app.py                      # Application 1 : Moniteur Caméra & Détection Live (Port 8501)
 ├── admin_dashboard.py          # Application 2 : Portail Administrateur EHPAD (Port 8502)
+├── ui_helpers.py               # Helpers UI partagés, cache Streamlit et badges de statut
+│
+├── app_pages/                  # Pages du Portail Administrateur (9 vues)
+│   ├── dashboard.py            # Vue d'ensemble KPI et incidents récents
+│   ├── live_monitoring.py      # Supervision flux vidéo temps réel synchronisé
+│   ├── incidents.py            # Triage, inspection, résolution et suppression d'incidents
+│   ├── residents.py            # Gestion des fiches résidents
+│   ├── rooms_cameras.py        # Gestion des chambres et caméras
+│   ├── statistics.py           # Statistiques épidémiologiques et exports
+│   ├── notifications_page.py   # Historique des alertes in-app
+│   ├── email_config.py         # Configuration et test SMTP
+│   └── settings.py             # Paramètres système
 │
 ├── core/                       # Cœur du système & Télémétrie
 │   ├── config.py               # Paramètres Vision, Temporal, Ollama & Palette UI
@@ -107,7 +119,7 @@ PS5/
 
 ```bash
 # Cloner le dépôt
-git clone <URL_DU_DEPOT_GITHUB>
+git clone https://github.com/elaa9/Fall-Detection-PS5.git
 cd PS5
 
 # Créer un environnement virtuel Python 3.10, 3.11 ou 3.12
@@ -162,27 +174,28 @@ Pour bénéficier de l'audit cognitif en temps réel :
 Le système se compose de deux applications complémentaires fonctionnant en parallèle :
 
 ### Étape 1 : Démarrer le Moniteur Caméra Temps Réel (Application 1)
-Ouvrez un premier terminal :
+Ouvrez un premier terminal à la racine du projet :
 ```bash
+# Avec l'environnement activé :
 streamlit run app.py --server.port 8501
+
+# Ou directement sur Windows PowerShell :
+.\.venv\Scripts\streamlit.exe run app.py --server.port 8501
 ```
 * **Accès Navigateur** : [http://localhost:8501](http://localhost:8501)
-* **Fonctions** : Sélection de la source vidéo (Webcam ou fichiers UP-Fall / Le2i / URFD), détection temps réel YOLO11, squelette MediaPipe, journal des alertes et cartes de raisonnement Qwen.
-
-#### 🔴 Détection en direct (caméra temps réel)
-Dans **Source**, choisissez :
-* **Webcam (temps réel)** : webcam intégrée (index `0`) ou caméra USB (index `1`, `2`…), résolution 640x480 / 1280x720 / native.
-* **Caméra IP / RTSP** : URL du flux, par ex. `rtsp://user:pass@192.168.1.20:554/stream1` ou un smartphone via l'app *IP Webcam* (`http://<ip-du-téléphone>:8080/video`).
-
-Cliquez sur **🔴 Démarrer le direct**, puis sur **⏹️ Arrêter** pour libérer la caméra. La machine à états utilise l'horloge réelle, et une lecture en tâche de fond (`core/live_capture.py`) traite toujours l'image la plus récente pour éviter tout décalage. Chaque chute détectée est enregistrée en base, avec capture et notification, et elle apparaît dans le tableau de bord administrateur comme en mode fichier.
+* **Fonctions** : Sélection de la source vidéo (`Fichier Vidéo` ou `Webcam`), détection temps réel YOLO11, squelette MediaPipe, détection au sol uniquement avec déduplication d'alerte par personne, journal des alertes et export Markdown/JSON.
 
 ### Étape 2 : Démarrer le Tableau de Bord Administrateur (Application 2)
-Ouvrez un second terminal :
+Ouvrez un second terminal à la racine du projet :
 ```bash
+# Avec l'environnement activé :
 streamlit run admin_dashboard.py --server.port 8502
+
+# Ou directement sur Windows PowerShell :
+.\.venv\Scripts\streamlit.exe run admin_dashboard.py --server.port 8502
 ```
 * **Accès Navigateur** : [http://localhost:8502](http://localhost:8502)
-* **Fonctions** : Supervision des alertes en attente de validation, photos de preuve, fiches des résidents, graphiques épidémiologiques, export des bilans en CSV et test de notification email SMTP.
+* **Fonctions** : Supervision en direct, triage des alertes (`Confirm Fall`, `False Alarm`, `Request Review`, `Resolve`, `Delete` / `Clear All`), photos de preuve, fiches résidents, statistiques, notifications et configuration email SMTP.
 
 ---
 
@@ -199,9 +212,9 @@ Résultat attendu :
 ============================================================
 RUNNING UNIT & INTEGRATION TESTS
 ============================================================
-[1/4] Testing Kinematics Engine... -> PASSED
-[2/4] Testing Posture Classifier... -> PASSED
-[3/4] Testing Temporal Fall Detection State Machine... -> PASSED
+[1/5] Testing Kinematics Engine... -> PASSED
+[2/5] Testing Posture Classifier... -> PASSED
+[3/5] Testing Temporal Fall Detection State Machine... -> PASSED
 [4/5] Testing Ollama Service, Prompts & Async Worker... -> PASSED
 [5/5] Testing Full Video Processing Pipeline Integration... -> PASSED
 ============================================================
