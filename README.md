@@ -169,6 +169,13 @@ streamlit run app.py --server.port 8501
 * **Accès Navigateur** : [http://localhost:8501](http://localhost:8501)
 * **Fonctions** : Sélection de la source vidéo (Webcam ou fichiers UP-Fall / Le2i / URFD), détection temps réel YOLO11, squelette MediaPipe, journal des alertes et cartes de raisonnement Qwen.
 
+#### 🔴 Détection en direct (caméra temps réel)
+Dans **Source**, choisissez :
+* **Webcam (temps réel)** : webcam intégrée (index `0`) ou caméra USB (index `1`, `2`…), résolution 640x480 / 1280x720 / native.
+* **Caméra IP / RTSP** : URL du flux, par ex. `rtsp://user:pass@192.168.1.20:554/stream1` ou un smartphone via l'app *IP Webcam* (`http://<ip-du-téléphone>:8080/video`).
+
+Cliquez sur **🔴 Démarrer le direct**, puis sur **⏹️ Arrêter** pour libérer la caméra. La machine à états utilise l'horloge réelle, et une lecture en tâche de fond (`core/live_capture.py`) traite toujours l'image la plus récente pour éviter tout décalage. Chaque chute détectée est enregistrée en base, avec capture et notification, et elle apparaît dans le tableau de bord administrateur comme en mode fichier.
+
 ### Étape 2 : Démarrer le Tableau de Bord Administrateur (Application 2)
 Ouvrez un second terminal :
 ```bash
