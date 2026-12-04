@@ -55,6 +55,7 @@ class TrackState:
         torso_angle: Optional[float],
         person_conf: float = 1.0,
         joint_metrics: Optional[Dict[str, Any]] = None,
+        frame_height: Optional[int] = None,
     ) -> Tuple[KinematicFeatures, Optional[FallDetectionEvent]]:
         """
         Updates the track with new frame measurements.
@@ -128,10 +129,17 @@ class TrackState:
         )
 
         # Determine lying condition based on aspect ratio, torso angle, posture, or height collapse
-        lying = (
-            ratio > self.cfg.aspect_thr
+        upright_torso = torso_angle is not None and torso_angle < 25.0
+        wide_enough = ratio > (
+            max(self.cfg.aspect_thr, 1.5) if upright_torso else self.cfg.aspect_thr
+        )
+
+        on_ground = True if frame_height is None else (y2 >= frame_height * 0.45)
+
+        lying = on_ground and (
+            wide_enough
             or (torso_angle is not None and torso_angle > self.cfg.angle_thr)
-            or self.current_posture == PostureType.HORIZONTAL
+            or (self.current_posture == PostureType.HORIZONTAL and not upright_torso)
             or (height_shrunk and had_recent_drop)   # fallen and box collapsed vertically
             or (height_shrunk and ratio > 0.70)       # box shrunken + wider than tall-upright
         )
@@ -177,16 +185,14 @@ class TrackState:
             # Person recovered/stood up before confirmation time
             if not lying and (t - (self.candidate_since or t) > self.cfg.recovery_wait_s):
                 self.state = FallCandidateState.NORMAL
-            # Person remains horizontal for required confirmation duration
-            elif (
+            # Person remains horizontal on the ground for required confirmation duration
+            elif lying and (
                 (self.lying_since and (t - self.lying_since >= req_confirm))
-                or (self.candidate_since and (t - self.candidate_since >= req_confirm) and (lying or had_recent_drop))
+                or (self.candidate_since and (t - self.candidate_since >= req_confirm))
             ):
                 self.state = FallCandidateState.FALL
-                # Trigger fall event if cooldown expired
-                if not self.alerted or (
-                    self.last_alert_t and (t - self.last_alert_t) > self.cfg.cooldown_s
-                ):
+                # Trigger fall event only once per tracked person
+                if not self.alerted:
                     event = self._generate_event(
                         t=t,
                         box=box,
@@ -201,10 +207,9 @@ class TrackState:
                     self.last_alert_t = t
 
         elif self.state == FallCandidateState.FALL:
-            # Person stands back up
-            if not lying:
+            # Person stands back up (require sustained recovery to avoid posture flicker)
+            if not lying and (t - (self.last_lying_t or t)) >= self.cfg.recovery_wait_s:
                 self.state = FallCandidateState.NORMAL
-                self.alerted = False
 
         kinematics = KinematicFeatures(
             timestamp=t,

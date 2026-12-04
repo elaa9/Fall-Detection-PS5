@@ -9,6 +9,8 @@ import pandas as pd
 import streamlit as st
 
 from backend.database import (
+    delete_all_incidents,
+    delete_incident,
     get_incident_by_id,
     get_notifications,
     update_incident_status,
@@ -95,7 +97,17 @@ else:
     col_list, col_detail = st.columns([5, 7])
 
     with col_list:
-        st.subheader(f"Incidents ({len(df)})", anchor=False)
+        hdr_l, hdr_r = st.columns([7, 5], vertical_alignment="center")
+        with hdr_l:
+            st.subheader(f"Incidents ({len(df)})", anchor=False)
+        with hdr_r:
+            with st.popover("Clear All", icon=":material/delete_sweep:", width="stretch"):
+                st.warning("Delete all recorded incidents and their snapshots?")
+                if st.button("Confirm Clear All", type="primary", width="stretch", key="btn_clear_all_inc"):
+                    delete_all_incidents()
+                    st.session_state.pop("selected_incident_id", None)
+                    clear_data_cache()
+                    st.rerun()
         display_df = pd.DataFrame({
             "ID": df["id"],
             "Event": df["event_id"],
@@ -198,7 +210,7 @@ else:
                     key=f"inc_notes_{inc['id']}",
                 )
 
-                act1, act2, act3, act4 = st.columns(4)
+                act1, act2, act3, act4, act5 = st.columns(5)
                 with act1:
                     if st.button("Confirm Fall", icon=":material/emergency:", type="primary", width="stretch", key=f"btn_conf_{inc['id']}"):
                         update_incident_status(inc["id"], "CONFIRME", notes_val, actor=st.session_state.get("admin_name", "Administrator"))
@@ -219,6 +231,14 @@ else:
                         update_incident_status(inc["id"], "RESOLU", notes_val, actor=st.session_state.get("admin_name", "Administrator"))
                         clear_data_cache()
                         st.rerun()
+                with act5:
+                    with st.popover("Delete", icon=":material/delete:", width="stretch"):
+                        st.warning(f"Permanently delete Incident #{inc['id']} (`{inc['event_id']}`)?")
+                        if st.button("Confirm Delete", type="primary", width="stretch", key=f"btn_del_{inc['id']}"):
+                            delete_incident(inc["id"])
+                            st.session_state.pop("selected_incident_id", None)
+                            clear_data_cache()
+                            st.rerun()
 
                 st.divider()
 

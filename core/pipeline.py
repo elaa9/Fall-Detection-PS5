@@ -87,6 +87,7 @@ class VideoProcessingPipeline:
                     torso_angle=torso_angle,
                     person_conf=det.confidence,
                     joint_metrics=joint_metrics,
+                    frame_height=frame.shape[0],
                 )
 
                 if kinematics.is_horizontal:
@@ -141,8 +142,13 @@ class VideoProcessingPipeline:
                     2,
                 )
             else:
-                # Untracked person box (provisional YOLO detection)
-                is_box_lying = ratio > self.manager.cfg.aspect_thr
+                # Untracked person box (provisional YOLO detection): require higher confidence
+                # and ground-level position so background objects never trigger false falls
+                is_box_lying = (
+                    det.confidence >= 0.35
+                    and ratio > self.manager.cfg.aspect_thr
+                    and y2 >= frame.shape[0] * 0.50
+                )
                 if is_box_lying:
                     any_lying = True
                 color = self.colors.CANDIDATE_BGR if is_box_lying else self.colors.UNTRACKED_BGR

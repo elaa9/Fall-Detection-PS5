@@ -295,6 +295,55 @@ def update_incident_status(incident_id: int, status: str, admin_notes: str = "",
     conn.close()
 
 
+def delete_incident(incident_id: int) -> bool:
+    """Deletes an incident, its linked notifications, and its snapshot file if present."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("SELECT event_id, snapshot_path FROM incidents WHERE id = ?", (incident_id,))
+    row = cursor.fetchone()
+    if not row:
+        conn.close()
+        return False
+
+    event_id = row["event_id"]
+    snapshot_path = row["snapshot_path"]
+
+    if event_id:
+        cursor.execute("DELETE FROM notifications WHERE event_id = ?", (event_id,))
+    cursor.execute("DELETE FROM incidents WHERE id = ?", (incident_id,))
+    conn.commit()
+    conn.close()
+
+    if snapshot_path and os.path.exists(snapshot_path):
+        try:
+            os.remove(snapshot_path)
+        except OSError:
+            pass
+    return True
+
+
+def delete_all_incidents() -> int:
+    """Deletes all incidents, their linked notifications, and snapshot files."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("SELECT snapshot_path FROM incidents WHERE snapshot_path IS NOT NULL")
+    snapshots = [r["snapshot_path"] for r in cursor.fetchall()]
+
+    cursor.execute("DELETE FROM notifications WHERE event_id IS NOT NULL")
+    cursor.execute("DELETE FROM incidents")
+    deleted_count = cursor.rowcount
+    conn.commit()
+    conn.close()
+
+    for path in snapshots:
+        if path and os.path.exists(path):
+            try:
+                os.remove(path)
+            except OSError:
+                pass
+    return deleted_count
+
+
 def get_all_incidents(status_filter: Optional[str] = None, limit: int = 200) -> List[Dict[str, Any]]:
     """Retrieves incidents with resident details."""
     conn = get_db_connection()
