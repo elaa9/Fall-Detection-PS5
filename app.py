@@ -36,7 +36,6 @@ init_db()
 
 SOURCE_FILE = "Fichier Vidéo"
 SOURCE_WEBCAM = "Webcam (temps réel)"
-SOURCE_IP = "Caméra IP / RTSP"
 
 st.session_state.setdefault("live_running", False)
 st.session_state.setdefault("live_events", [])
@@ -125,7 +124,7 @@ col_src1, col_src2, col_src3 = st.columns(3)
 with col_src1:
     source_mode = st.radio(
         "Source",
-        [SOURCE_FILE, SOURCE_WEBCAM, SOURCE_IP],
+        [SOURCE_FILE, SOURCE_WEBCAM],
         horizontal=True,
         disabled=st.session_state.live_running,
     )
@@ -202,27 +201,18 @@ def render_exports(incidents):
 cam_short_id = camera_id.split(" ")[0]
 
 # =====================================================================
-# LIVE CAMERA MODE (webcam / IP camera) — real-time detection
+# LIVE CAMERA MODE (webcam) — real-time detection
 # =====================================================================
 if is_live:
-    if source_mode == SOURCE_WEBCAM:
-        lc1, lc2 = st.columns(2)
-        with lc1:
-            cam_index = st.number_input("Index webcam", min_value=0, max_value=10, value=0, step=1,
-                                        help="0 = webcam intégrée, 1+ = caméras USB supplémentaires",
-                                        disabled=st.session_state.live_running)
-        with lc2:
-            resolution = st.selectbox("Résolution", ["640x480", "1280x720", "Native"],
-                                      disabled=st.session_state.live_running)
-        live_source = int(cam_index)
-    else:
-        live_url = st.text_input(
-            "URL du flux (RTSP / HTTP)",
-            placeholder="rtsp://user:pass@192.168.1.20:554/stream1  ou  http://192.168.1.20:8080/video",
-            disabled=st.session_state.live_running,
-        )
-        resolution = "Native"
-        live_source = live_url.strip() or None
+    lc1, lc2 = st.columns(2)
+    with lc1:
+        cam_index = st.number_input("Index webcam", min_value=0, max_value=10, value=0, step=1,
+                                    help="0 = webcam intégrée, 1+ = caméras USB supplémentaires",
+                                    disabled=st.session_state.live_running)
+    with lc2:
+        resolution = st.selectbox("Résolution", ["640x480", "1280x720", "Native"],
+                                  disabled=st.session_state.live_running)
+    live_source = int(cam_index)
 
     b1, b2, _ = st.columns([2, 2, 6])
     with b1:

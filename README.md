@@ -78,6 +78,7 @@ PS5/
 │   ├── config.py               # Paramètres Vision, Temporal, Ollama & Palette UI
 │   ├── telemetry.py            # Modèles de données typés (dataclasses)
 │   ├── pipeline.py             # Orchestrateur central de traitement vidéo
+│   ├── live_capture.py         # Lecture webcam temps réel non-bloquante
 │   └── report_generator.py     # Générateur d'exports Markdown et JSON
 │
 ├── vision/                     # Briques de Vision par Ordinateur
@@ -183,7 +184,12 @@ streamlit run app.py --server.port 8501
 .\.venv\Scripts\streamlit.exe run app.py --server.port 8501
 ```
 * **Accès Navigateur** : [http://localhost:8501](http://localhost:8501)
-* **Fonctions** : Sélection de la source vidéo (`Fichier Vidéo` ou `Webcam`), détection temps réel YOLO11, squelette MediaPipe, détection au sol uniquement avec déduplication d'alerte par personne, journal des alertes et export Markdown/JSON.
+* **Fonctions** : Sélection de la source (`Fichier Vidéo` ou `Webcam (temps réel)`), détection temps réel YOLO11, squelette MediaPipe, détection au sol uniquement avec déduplication d'alerte par personne, journal des alertes et export Markdown/JSON.
+
+#### 🔴 Détection en direct (Webcam temps réel)
+Dans **Source**, choisissez :
+* **Fichier Vidéo** : import d'une vidéo locale (`mp4`, `avi`, `mov`, `mkv`).
+* **Webcam (temps réel)** : webcam intégrée (index `0`) ou caméra USB (index `1`, `2`…), résolution `640x480` / `1280x720` / `Native`. Cliquez sur **🔴 Démarrer le direct**, puis sur **⏹️ Arrêter** pour libérer la caméra. La lecture en tâche de fond (`core/live_capture.py`) traite toujours l'image la plus récente sans latence.
 
 ### Étape 2 : Démarrer le Tableau de Bord Administrateur (Application 2)
 Ouvrez un second terminal à la racine du projet :
